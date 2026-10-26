@@ -1,0 +1,22 @@
+{
+	"name": "raindrop",
+	"version": "0.0.3",
+	"description": "Skills for working with saved Raindrop.io highlights.",
+	"author": {
+		"name": "Emerson Chua",
+		"email": "emerson.a.chua@gmail.com"
+	},
+	"repository": "https://github.com/emergerrrd/skills",
+	"skills": ["./skills/find-raindrop-highlights"],
+	"interface": {
+		"displayName": "Raindrop",
+		"shortDescription": "Find and filter saved Raindrop highlights.",
+		"longDescription": "Find and filter saved Raindrop.io highlights with a bundled Python helper, an alternative to the Raindrop MCP server's find_highlights tool.",
+		"developerName": "Emerson Chua",
+		"category": "Productivity",
+		"capabilities": ["Reading highlights", "Personal knowledge"],
+		"defaultPrompt": [
+			"Find my Raindrop highlights about a topic."
+		]
+	}
+}

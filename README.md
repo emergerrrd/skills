@@ -1,4 +1,16 @@
-A personal collection of skills for engineering including skills for development workflows, personal learning, and software conventions shaped by experience and ideas drawn from [books](https://goodreads.com/emergerrrd) and [online media](https://emergerrrd.raindrop.page/history-74393229).
+A personal collection of skills for engineering. Here you'll find skills for development workflows, personal learning, and software conventions shaped by experience and ideas drawn from [books](https://goodreads.com/emergerrrd) and [online media](https://emergerrrd.raindrop.page/history-74393229).
+
+## Plugins
+
+### [raindrop](plugins/raindrop)
+
+I read a lot online, and when something resonates, I save it on [Raindrop.io](https://raindrop.io/) so I can come back to it later. These skills help me find relevant bookmarks or highlights for whatever I'm working on.
+
+They're an alternative to the [Raindrop MCP server](https://help.raindrop.io/integrations/mcp) and need `RAINDROP_TOKEN` in the environment to work.
+
+| Skill | Description |
+| --- | --- |
+| [find-raindrop-highlights](plugins/raindrop/skills/find-raindrop-highlights/SKILL.md) | Find and filter saved Raindrop highlights with a bundled Python helper. |
 
 ## References
 
