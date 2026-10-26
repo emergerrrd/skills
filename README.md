@@ -10,7 +10,13 @@ They're an alternative to the [Raindrop MCP server](https://help.raindrop.io/int
 
 | Skill | Description |
 | --- | --- |
-| [find-raindrop-highlights](plugins/raindrop/skills/find-raindrop-highlights/SKILL.md) | Find and filter saved Raindrop highlights with a bundled Python helper. |
+| [read-raindrop](plugins/raindrop/skills/read-raindrop/SKILL.md) | Read saved Raindrop bookmarks, collections, highlights, tags, and filters through a read-only Python helper. |
+
+## Maintenance
+
+Maintainer tooling lives in [scripts/](scripts/), outside the plugins, so it isn't shipped to skill users.
+
+See the [raindrop scripts README](scripts/raindrop/README.md) for how to update the `read-raindrop` API references.
 
 ## References
 
