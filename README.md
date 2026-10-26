@@ -62,3 +62,7 @@ ChatGPT
 - [ChatGPT Skills](https://learn.chatgpt.com/docs/build-skills.md)
 - [ChatGPT Plugins](https://learn.chatgpt.com/docs/build-plugins.md)
 - [ChatGPT prompting guide](https://learn.chatgpt.com/docs/prompting.md)
+
+## License
+
+[MIT](LICENSE), except the generated Raindrop API references, which remain Raindrop.io's content.
