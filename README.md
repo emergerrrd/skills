@@ -1,5 +1,31 @@
 A personal collection of skills for engineering. Here you'll find skills for development workflows, personal learning, and software conventions shaped by experience and ideas drawn from [books](https://goodreads.com/emergerrrd) and [online media](https://emergerrrd.raindrop.page/history-74393229).
 
+## Installation
+
+Add this repo as a plugin marketplace, then install the plugins you want.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin marketplace add emergerrrd/skills
+claude plugin install raindrop@emergerrrd-skills
+```
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add emergerrrd/skills
+codex plugin add raindrop@emergerrrd-skills
+```
+
+</details>
+
+Start a new session afterward to load the skills.
+
 ## Plugins
 
 ### [raindrop](plugins/raindrop)
