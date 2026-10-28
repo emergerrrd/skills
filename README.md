@@ -1,5 +1,31 @@
 A personal collection of skills for engineering. Here you'll find skills for development workflows, personal learning, and software conventions shaped by experience and ideas drawn from [books](https://goodreads.com/emergerrrd) and [online media](https://emergerrrd.raindrop.page/history-74393229).
 
+## Installation
+
+Add this repo as a plugin marketplace, then install the plugins you want.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin marketplace add emergerrrd/skills
+claude plugin install raindrop@emergerrrd-skills
+```
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add emergerrrd/skills
+codex plugin add raindrop@emergerrrd-skills
+```
+
+</details>
+
+Start a new session afterward to load the skills.
+
 ## Plugins
 
 ### [raindrop](plugins/raindrop)
@@ -10,7 +36,13 @@ They're an alternative to the [Raindrop MCP server](https://help.raindrop.io/int
 
 | Skill | Description |
 | --- | --- |
-| [find-raindrop-highlights](plugins/raindrop/skills/find-raindrop-highlights/SKILL.md) | Find and filter saved Raindrop highlights with a bundled Python helper. |
+| [search-raindrop](plugins/raindrop/skills/search-raindrop/SKILL.md) | Search saved Raindrop bookmarks and highlights, and read collections, tags, and filters, through a read-only Python helper. |
+
+## Maintenance
+
+Maintainer tooling lives in [scripts/](scripts/), outside the plugins, so it isn't shipped to skill users.
+
+See the [raindrop scripts README](scripts/raindrop/README.md) for how to update the `search-raindrop` API references.
 
 ## References
 
@@ -30,3 +62,7 @@ ChatGPT
 - [ChatGPT Skills](https://learn.chatgpt.com/docs/build-skills.md)
 - [ChatGPT Plugins](https://learn.chatgpt.com/docs/build-plugins.md)
 - [ChatGPT prompting guide](https://learn.chatgpt.com/docs/prompting.md)
+
+## License
+
+[MPL-2.0](LICENSE), except the generated Raindrop API references, which remain Raindrop.io's content. Each generated reference says so at the top.

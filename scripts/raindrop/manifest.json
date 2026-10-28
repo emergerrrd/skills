@@ -1,0 +1,89 @@
+{
+	"docs_index": "https://developer.raindrop.io/llms.txt",
+	"api_base": "https://api.raindrop.io/rest/v1",
+	"references": [
+		{
+			"name": "collections",
+			"title": "Collections",
+			"sources": [
+				{ "url": "https://developer.raindrop.io/v1/collections.md" },
+				{ "url": "https://developer.raindrop.io/v1/collections/methods.md" }
+			],
+			"endpoints": [
+				{ "path": "/collections" },
+				{ "path": "/collections/childrens" },
+				{ "path": "/collection/{id}" },
+				{ "path": "/user/stats" }
+			]
+		},
+		{
+			"name": "raindrops",
+			"title": "Raindrops (bookmarks)",
+			"sources": [
+				{ "url": "https://developer.raindrop.io/v1/raindrops.md" },
+				{ "url": "https://developer.raindrop.io/v1/raindrops/single.md" },
+				{ "url": "https://developer.raindrop.io/v1/raindrops/multiple.md" }
+			],
+			"endpoints": [
+				{ "path": "/raindrops/{collectionId}", "paginated": true },
+				{ "path": "/raindrop/{id}" },
+				{ "path": "/raindrop/{id}/suggest" }
+			],
+			"excluded_endpoints": ["/raindrop/{id}/cache"]
+		},
+		{
+			"name": "highlights",
+			"title": "Highlights",
+			"sources": [{ "url": "https://developer.raindrop.io/v1/highlights.md" }],
+			"endpoints": [
+				{ "path": "/highlights", "paginated": true },
+				{ "path": "/highlights/{collectionId}", "paginated": true },
+				{ "path": "/raindrop/{id}" }
+			]
+		},
+		{
+			"name": "tags",
+			"title": "Tags",
+			"sources": [{ "url": "https://developer.raindrop.io/v1/tags.md" }],
+			"endpoints": [{ "path": "/tags/{collectionId}" }]
+		},
+		{
+			"name": "filters",
+			"title": "Filters",
+			"sources": [{ "url": "https://developer.raindrop.io/v1/filters.md" }],
+			"endpoints": [{ "path": "/filters/{collectionId}" }]
+		},
+		{
+			"name": "search",
+			"title": "Search operators",
+			"sources": [
+				{
+					"url": "https://help.raindrop.io/filters.md",
+					"extract": "Need more precise filtering?"
+				}
+			],
+			"endpoints": [],
+			"notes": [
+				"The `search` query parameter of `GET /raindrops/{collectionId}` and `GET /filters/{collectionId}` accepts these operators."
+			]
+		}
+	],
+	"ignored_pages": [
+		"https://developer.raindrop.io/readme.md",
+		"https://developer.raindrop.io/terms.md",
+		"https://developer.raindrop.io/v1/authentication.md",
+		"https://developer.raindrop.io/v1/authentication/calls.md",
+		"https://developer.raindrop.io/v1/authentication/token.md",
+		"https://developer.raindrop.io/v1/collections/covers-icons.md",
+		"https://developer.raindrop.io/v1/collections/nested-structure.md",
+		"https://developer.raindrop.io/v1/collections/sharing.md",
+		"https://developer.raindrop.io/v1/user.md",
+		"https://developer.raindrop.io/v1/user/authenticated.md",
+		"https://developer.raindrop.io/v1/import.md",
+		"https://developer.raindrop.io/v1/export.md",
+		"https://developer.raindrop.io/v1/backups.md",
+		"https://developer.raindrop.io/mcp/mcp.md",
+		"https://developer.raindrop.io/more/changelog.md",
+		"https://developer.raindrop.io/more/showcase.md"
+	]
+}

@@ -7,6 +7,12 @@
 
 ## Development
 
+After changing a `SKILL.md`, run the formatter to keep one line per paragraph and list item. `.oxfmtrc.json` limits it to `SKILL.md` files.
+
+```sh
+bunx oxfmt@0.59.0
+```
+
 When plugin skills change, bump the version in every corresponding `plugin.json` manifest.
 
 ## Resources/Documentation

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+	"name": "emergerrrd-skills",
+	"owner": {
+		"name": "Emerson Chua",
+		"email": "emerson.a.chua@gmail.com"
+	},
+	"metadata": {
+		"description": "A personal collection of skills for engineering."
+	},
+	"plugins": [
+		{
+			"name": "raindrop",
+			"source": "./plugins/raindrop",
+			"strict": true
+		}
+	]
+}
