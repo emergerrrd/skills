@@ -2,32 +2,22 @@
 
 # Highlights
 
-Sources:
-
-- https://developer.raindrop.io/v1/highlights.md
-
-Allowed read-only endpoints, relative to `https://api.raindrop.io/rest/v1`:
-
-- `GET /highlights`
-- `GET /highlights/{collectionId}`
-- `GET /raindrop/{id}`
-
 ## Highlights
 
 Source: https://developer.raindrop.io/v1/highlights.md
 
 Single `highlight` object:
 
-| Field   | Type     | Description                                                                                                                                                                                                                                                                                                          |
-| ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| \_id    | `String` | Unique id of highlight                                                                                                                                                                                                                                                                                               |
-| text    | `String` | Text of highlight (required)                                                                                                                                                                                                                                                                                         |
-| title   | `String` | Title of bookmark                                                                                                                                                                                                                                                                                                    |
-| color   | `String` | <p>Color of highlight. <br>Default <code>yellow</code><br><br>Can be <code>blue</code>, <code>brown</code>, <code>cyan</code>, <code>gray</code>, <code>green</code>, <code>indigo</code>, <code>orange</code>, <code>pink</code>, <code>purple</code>, <code>red</code>, <code>teal</code>, <code>yellow</code></p> |
-| note    | `String` | Optional note for highlight                                                                                                                                                                                                                                                                                          |
-| created | `String` | Creation date of highlight                                                                                                                                                                                                                                                                                           |
-| tags    | `Array`  | Tags list                                                                                                                                                                                                                                                                                                            |
-| link    | `String` | Highlighted page URL                                                                                                                                                                                                                                                                                                 |
+| Field | Type | Description |
+| --- | --- | --- |
+| \_id | `String` | Unique id of highlight |
+| text | `String` | Text of highlight (required) |
+| title | `String` | Title of bookmark |
+| color | `String` | Color of highlight.<br>Default `yellow`<br>Can be `blue`, `brown`, `cyan`, `gray`, `green`, `indigo`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow` |
+| note | `String` | Optional note for highlight |
+| created | `String` | Creation date of highlight |
+| tags | `Array` | Tags list |
+| link | `String` | Highlighted page URL |
 
 ### Get all highlights
 
@@ -35,9 +25,9 @@ Single `highlight` object:
 
 ##### Query Parameters
 
-| Name    | Type   | Description                                      |
-| ------- | ------ | ------------------------------------------------ |
-| page    | Number |                                                  |
+| Name | Type | Description |
+| --- | --- | --- |
+| page | Number |  |
 | perpage | Number | How many highlights per page. 50 max. Default 25 |
 
 Response 200: OK:
@@ -78,11 +68,11 @@ Response 200: OK:
 
 ##### Path Parameters
 
-| Name                                           | Type   | Description                                      |
-| ---------------------------------------------- | ------ | ------------------------------------------------ |
-| collectionId\* | Number | Collection ID                                    |
-| page                                           | Number |                                                  |
-| perpage                                        | Number | How many highlights per page. 50 max. Default 25 |
+| Name | Type | Description |
+| --- | --- | --- |
+| collectionId\* | Number | Collection ID |
+| page | Number |  |
+| perpage | Number | How many highlights per page. 50 max. Default 25 |
 
 Response 200: OK:
 
@@ -122,8 +112,8 @@ Response 200: OK:
 
 ##### Path Parameters
 
-| Name                                 | Type   | Description          |
-| ------------------------------------ | ------ | -------------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | id\* | number | Existing raindrop ID |
 
 Response 200:

@@ -2,18 +2,6 @@
 
 # Raindrops (bookmarks)
 
-Sources:
-
-- https://developer.raindrop.io/v1/raindrops.md
-- https://developer.raindrop.io/v1/raindrops/single.md
-- https://developer.raindrop.io/v1/raindrops/multiple.md
-
-Allowed read-only endpoints, relative to `https://api.raindrop.io/rest/v1`:
-
-- `GET /raindrops/{collectionId}`
-- `GET /raindrop/{id}`
-- `GET /raindrop/{id}/suggest`
-
 ## Raindrops
 
 Source: https://developer.raindrop.io/v1/raindrops.md
@@ -22,50 +10,50 @@ We call bookmarks (or items) as "raindrops"
 
 #### Main fields
 
-| Field          | Type            | Description                                                                       |
-| -------------- | --------------- | --------------------------------------------------------------------------------- |
-| \_id           | `Integer`       | Unique identifier                                                                 |
-| collection     | `Object`        | ​                                                                                 |
-| collection.$id | `Integer`       | Collection that the raindrop resides in                                           |
-| cover          | `String`        | Raindrop cover URL                                                                |
-| created        | `String`        | Creation date                                                                     |
-| domain         | `String`        | <p>Hostname of a link.<br>Files always have <code>raindrop.io</code> hostname</p> |
-| excerpt        | `String`        | Description; max length: 10000                                                    |
-| note           | `String`        | Note; max length: 10000                                                           |
-| lastUpdate     | `String`        | Update date                                                                       |
-| link           | `String`        | URL                                                                               |
-| media          | `Array<Object>` | ​Covers list in format: `[ {"link":"url"} ]`                                      |
-| tags           | `Array<String>` | Tags list                                                                         |
-| title          | `String`        | Title; max length: 1000                                                           |
-| type           | `String`        | `link` `article` `image` `video` `document` or `audio`                            |
-| user           | `Object`        | ​                                                                                 |
-| user.$id       | `Integer`       | Raindrop owner                                                                    |
+| Field | Type | Description |
+| --- | --- | --- |
+| \_id | `Integer` | Unique identifier |
+| collection | `Object` |  |
+| collection.$id | `Integer` | Collection that the raindrop resides in |
+| cover | `String` | Raindrop cover URL |
+| created | `String` | Creation date |
+| domain | `String` | Hostname of a link.<br>Files always have `raindrop.io` hostname |
+| excerpt | `String` | Description; max length: 10000 |
+| note | `String` | Note; max length: 10000 |
+| lastUpdate | `String` | Update date |
+| link | `String` | URL |
+| media | `Array<Object>` | Covers list in format: `[ {"link":"url"} ]` |
+| tags | `Array<String>` | Tags list |
+| title | `String` | Title; max length: 1000 |
+| type | `String` | `link` `article` `image` `video` `document` or `audio` |
+| user | `Object` |  |
+| user.$id | `Integer` | Raindrop owner |
 
 #### Other fields
 
-| Field                 | Type      | Description                                                                                                                                                                                                                                                                                                          |
-| --------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| broken                | `Boolean` | Marked as broken (original `link` is not reachable anymore)                                                                                                                                                                                                                                                          |
-| cache                 | `Object`  | Permanent copy (cached version) details                                                                                                                                                                                                                                                                              |
-| cache.status          | `String`  | `ready` `retry` `failed` `invalid-origin` `invalid-timeout` or `invalid-size`                                                                                                                                                                                                                                        |
-| cache.size            | `Integer` | Full size in bytes                                                                                                                                                                                                                                                                                                   |
-| cache.created         | `String`  | Date when copy is successfully made                                                                                                                                                                                                                                                                                  |
-| creatorRef            | `Object`  | <p>Sometime raindrop may belong to other user, not to the one who created it. <br>For example when this raindrop is created in shared collection by other user.<br>This object contains info about original author.</p>                                                                                              |
-| creatorRef.\_id       | `Integer` | Original author (user ID) of a raindrop                                                                                                                                                                                                                                                                              |
-| creatorRef.fullName   | `String`  | Original author name of a raindrop                                                                                                                                                                                                                                                                                   |
-| file                  | `Object`  | <p>This raindrop uploaded from desktop</p><p><a href="https://help.raindrop.io/article/48-uploading-files">Supported file formats</a></p>                                                                                                                                                                            |
-| file.name             | `String`  | File name                                                                                                                                                                                                                                                                                                            |
-| file.size             | `Integer` | File size in bytes                                                                                                                                                                                                                                                                                                   |
-| file.type             | `String`  | Mime type                                                                                                                                                                                                                                                                                                            |
-| important             | `Boolean` | Marked as "favorite"                                                                                                                                                                                                                                                                                                 |
-| highlights            | `Array`   |                                                                                                                                                                                                                                                                                                                      |
-| highlights\[].\_id    | `String`  | Unique id of highlight                                                                                                                                                                                                                                                                                               |
-| highlights\[].text    | `String`  | Text of highlight (required)                                                                                                                                                                                                                                                                                         |
-| highlights\[].color   | `String`  | <p>Color of highlight. <br>Default <code>yellow</code><br><br>Can be <code>blue</code>, <code>brown</code>, <code>cyan</code>, <code>gray</code>, <code>green</code>, <code>indigo</code>, <code>orange</code>, <code>pink</code>, <code>purple</code>, <code>red</code>, <code>teal</code>, <code>yellow</code></p> |
-| highlights\[].note    | `String`  | Optional note for highlight                                                                                                                                                                                                                                                                                          |
-| highlights\[].created | `String`  | Creation date of highlight                                                                                                                                                                                                                                                                                           |
-| reminder              | `Object`  | Specify this object to attach reminder                                                                                                                                                                                                                                                                               |
-| reminder.data         | `Date`    | YYYY-MM-DDTHH:mm:ss.sssZ                                                                                                                                                                                                                                                                                             |
+| Field | Type | Description |
+| --- | --- | --- |
+| broken | `Boolean` | Marked as broken (original `link` is not reachable anymore) |
+| cache | `Object` | Permanent copy (cached version) details |
+| cache.status | `String` | `ready` `retry` `failed` `invalid-origin` `invalid-timeout` or `invalid-size` |
+| cache.size | `Integer` | Full size in bytes |
+| cache.created | `String` | Date when copy is successfully made |
+| creatorRef | `Object` | Sometime raindrop may belong to other user, not to the one who created it.<br>For example when this raindrop is created in shared collection by other user.<br>This object contains info about original author. |
+| creatorRef.\_id | `Integer` | Original author (user ID) of a raindrop |
+| creatorRef.fullName | `String` | Original author name of a raindrop |
+| file | `Object` | This raindrop uploaded from desktop<br>[Supported file formats](https://help.raindrop.io/article/48-uploading-files) |
+| file.name | `String` | File name |
+| file.size | `Integer` | File size in bytes |
+| file.type | `String` | Mime type |
+| important | `Boolean` | Marked as "favorite" |
+| highlights | `Array` |  |
+| highlights\[].\_id | `String` | Unique id of highlight |
+| highlights\[].text | `String` | Text of highlight (required) |
+| highlights\[].color | `String` | Color of highlight.<br>Default `yellow`<br>Can be `blue`, `brown`, `cyan`, `gray`, `green`, `indigo`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow` |
+| highlights\[].note | `String` | Optional note for highlight |
+| highlights\[].created | `String` | Creation date of highlight |
+| reminder | `Object` | Specify this object to attach reminder |
+| reminder.data | `Date` | YYYY-MM-DDTHH:mm:ss.sssZ |
 
 > **Warning:**
 > Our API response could contain **other fields**, not described above. It's **unsafe to use** them in your integration! They could be removed or renamed at any time.
@@ -82,11 +70,9 @@ In this page you will find how to retrieve, create, update or delete single rain
 
 ##### Path Parameters
 
-| Name                                 | Type   | Description          |
-| ------------------------------------ | ------ | -------------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | id\* | number | Existing raindrop ID |
-
-Response 200:
 
 ### Suggest collection and tags for existing bookmark
 
@@ -94,8 +80,8 @@ Response 200:
 
 ##### Path Parameters
 
-| Name                               | Type   | Description |
-| ---------------------------------- | ------ | ----------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | \* | String | Bookmark id |
 
 Response 200:
@@ -142,15 +128,15 @@ In this page you will find how to retrieve, create, update or delete multiple ra
 
 To filter, sort or limit raindrops use one of the parameters described below. Check each method for exact list of supported parameters.
 
-| Parameter    | Type             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| collectionId | `Integer`        | <p>Path parameter that specify from which collection to get raindrops. Or specify one of system:</p><p><code>0</code> to get all (except Trash)</p><p><code>-1</code> to get from "Unsorted"</p><p><code>-99</code> to get from "Trash"</p><p></p><p>Warning: update or remove methods not support <code>0</code> yet. Will be fixed in future.</p>                                                                                                              |
-| search       | `String`         | <p>As text, check all <a href="https://help.raindrop.io/using-search#operators">examples here</a></p><p>You can first test your searches in Raindrop app and if it works correctly, just copy content of search field and use it here</p>                                                                                                                                                                                                                        |
-| sort         | `String`         | <p>Query parameter for sorting:</p><p><code>-created</code> by date descending (default)</p><p><code>created</code> by date ascending</p><p><code>score</code> by relevancy (only applicable when search is specified)</p><p><code>-sort</code> by order</p><p><code>title</code> by title (ascending)</p><p><code>-title</code> by title (descending)</p><p><code>domain</code> by hostname (ascending)</p><p><code>-domain</code> by hostname (descending)</p> |
-| page         | `Integer`        | Query parameter. 0, 1, 2, 3 ...                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| perpage      | `Integer`        | Query parameter. How many raindrops per page. 50 max                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ids          | `Array<Integer>` | You can specify exact raindrop ID's for batch update/remove methods                                                                                                                                                                                                                                                                                                                                                                                              |
-| nested       | `Boolean`        | Also include bookmarks from nested collections (true/false)                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| collectionId | `Integer` | Path parameter that specify from which collection to get raindrops. Or specify one of system:<br>`0` to get all (except Trash)<br>`-1` to get from "Unsorted"<br>`-99` to get from "Trash"<br>Warning: update or remove methods not support `0` yet. Will be fixed in future. |
+| search | `String` | As text, check all [examples here](https://help.raindrop.io/using-search#operators)<br>You can first test your searches in Raindrop app and if it works correctly, just copy content of search field and use it here |
+| sort | `String` | Query parameter for sorting:<br>`-created` by date descending (default)<br>`created` by date ascending<br>`score` by relevancy (only applicable when search is specified)<br>`-sort` by order<br>`title` by title (ascending)<br>`-title` by title (descending)<br>`domain` by hostname (ascending)<br>`-domain` by hostname (descending) |
+| page | `Integer` | Query parameter. 0, 1, 2, 3 ... |
+| perpage | `Integer` | Query parameter. How many raindrops per page. 50 max |
+| ids | `Array<Integer>` | You can specify exact raindrop ID's for batch update/remove methods |
+| nested | `Boolean` | Also include bookmarks from nested collections (true/false) |
 
 ### Get raindrops
 
@@ -158,18 +144,16 @@ To filter, sort or limit raindrops use one of the parameters described below. Ch
 
 ##### Path Parameters
 
-| Name                                           | Type   | Description                                   |
-| ---------------------------------------------- | ------ | --------------------------------------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | collectionId\* | number | Collection ID. Specify 0 to get all raindrops |
 
 ##### Query Parameters
 
-| Name    | Type    | Description |
-| ------- | ------- | ----------- |
-| sort    | string  |             |
-| perpage | number  |             |
-| page    | number  |             |
-| search  | string  |             |
-| nested  | boolean |             |
-
-Response 200:
+| Name | Type | Description |
+| --- | --- | --- |
+| sort | string |  |
+| perpage | number |  |
+| page | number |  |
+| search | string |  |
+| nested | boolean |  |

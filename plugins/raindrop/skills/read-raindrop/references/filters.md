@@ -2,14 +2,6 @@
 
 # Filters
 
-Sources:
-
-- https://developer.raindrop.io/v1/filters.md
-
-Allowed read-only endpoints, relative to `https://api.raindrop.io/rest/v1`:
-
-- `GET /filters/{collectionId}`
-
 ## Filters
 
 Source: https://developer.raindrop.io/v1/filters.md
@@ -18,18 +10,18 @@ To help users easily find their content you can suggest context aware filters li
 
 ### Fields
 
-| Field            | Type            | Description                                              |
-| ---------------- | --------------- | -------------------------------------------------------- |
-| broken           | `Object`        |                                                          |
-| broken.count     | `Integer`       | Broken links count                                       |
-| duplicates       | `Object`        |                                                          |
-| duplicates.count | `Integer`       | Duplicate links count                                    |
-| important        | `Object`        |                                                          |
-| important.count  | `Integer`       | Count of raindrops that marked as "favorite"             |
-| notag            | `Object`        |                                                          |
-| notag.count      | `Integer`       | Count of raindrops without any tag                       |
-| tags             | `Array<Object>` | List of tags in format `{"_id": "tag name", "count": 1}` |
-| types            | `Array<Object>` | List of types in format `{"_id": "type", "count": 1}`    |
+| Field | Type | Description |
+| --- | --- | --- |
+| broken | `Object` |  |
+| broken.count | `Integer` | Broken links count |
+| duplicates | `Object` |  |
+| duplicates.count | `Integer` | Duplicate links count |
+| important | `Object` |  |
+| important.count | `Integer` | Count of raindrops that marked as "favorite" |
+| notag | `Object` |  |
+| notag.count | `Integer` | Count of raindrops without any tag |
+| tags | `Array<Object>` | List of tags in format `{"_id": "tag name", "count": 1}` |
+| types | `Array<Object>` | List of types in format `{"_id": "type", "count": 1}` |
 
 ### Get filters
 
@@ -37,16 +29,16 @@ To help users easily find their content you can suggest context aware filters li
 
 ##### Path Parameters
 
-| Name         | Type   | Description                |
-| ------------ | ------ | -------------------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | collectionId | string | Collection ID. `0` for all |
 
 ##### Query Parameters
 
-| Name     | Type   | Description                                                                                                                  |
-| -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| tagsSort | string | <p>Sort tags by:<br><strong><code>-count</code></strong> by count, default<br><strong><code>\_id</code></strong> by name</p> |
-| search   | string | Check "raindrops" documentation for more details                                                                             |
+| Name | Type | Description |
+| --- | --- | --- |
+| tagsSort | string | Sort tags by:<br>**`-count`** by count, default<br>**`\_id`** by name |
+| search | string | Check "raindrops" documentation for more details |
 
 Response 200:
 

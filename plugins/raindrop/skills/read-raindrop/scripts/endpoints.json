@@ -15,10 +15,6 @@
 			"paginated": false
 		},
 		{
-			"path": "/collection/{id}/sharing",
-			"paginated": false
-		},
-		{
 			"path": "/user/stats",
 			"paginated": false
 		},

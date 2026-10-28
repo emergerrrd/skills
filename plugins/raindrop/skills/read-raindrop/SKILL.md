@@ -20,12 +20,12 @@ python3 <resolved-script-path> <path> [--query KEY=VALUE ...] [--all] [--match T
 | Suggested collections and tags for a bookmark (Pro plan only) | `/raindrop/{id}/suggest` | [raindrops.md](references/raindrops.md) |
 | Highlights across all or one collection | `/highlights`, `/highlights/{collectionId}` | [highlights.md](references/highlights.md) |
 | Collection tree | `/collections` (root), `/collections/childrens` (nested) | [collections.md](references/collections.md) |
-| One collection or its collaborators | `/collection/{id}`, `/collection/{id}/sharing` | [collections.md](references/collections.md) |
+| One collection | `/collection/{id}` | [collections.md](references/collections.md) |
 | Bookmark counts for All, Unsorted, and Trash | `/user/stats` | [collections.md](references/collections.md) |
 | Tags with counts | `/tags/{collectionId}` | [tags.md](references/tags.md) |
 | Counts of tags, types, broken links, duplicates, favorites, and untagged bookmarks | `/filters/{collectionId}` | [filters.md](references/filters.md) |
 
-Collection ID `0` means all bookmarks except Trash, `-1` means Unsorted, and `-99` means Trash. Read the matching reference when you need field meanings, query parameters, or response shapes; [overview.md](references/overview.md) covers status codes, timestamps, and rate limits.
+Collection ID `0` means all bookmarks except Trash, `-1` means Unsorted, and `-99` means Trash. Read the matching reference when you need field meanings, query parameters, or response shapes. Timestamps are ISO 8601 strings in UTC.
 
 ## Options
 

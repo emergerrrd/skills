@@ -43,6 +43,16 @@ TABS_MARKUP = re.compile(r"{%\s*(tabs|endtabs|endtab)\s*%}")
 IMAGE_LINE = re.compile(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$")
 RELATIVE_LINK = re.compile(r"\]\((/[^)\s]*)\)")
 RELATIVE_HREF = re.compile(r'href="(/[^"]*)"')
+RESPONSE_LABEL = re.compile(r"^Response .*:$")
+CELL_SEPARATOR = re.compile(r"(?<!\\)\|")
+DELIMITER_CELL = re.compile(r"(:?)-+(:?)")
+HTML_LINK = re.compile(r'<a href="([^"]*)">(.*?)</a>')
+HTML_CODE = re.compile(r"<code>(.*?)</code>")
+HTML_STRONG = re.compile(r"<strong>(.*?)</strong>")
+HTML_LIST = re.compile(r"<(ol|ul)>(.*?)</\1>")
+HTML_LIST_ITEM = re.compile(r"<li>(.*?)</li>")
+HTML_PARAGRAPH = re.compile(r"</?p>")
+LINE_BREAKS = re.compile(r"\s*(?:<br>\s*)+")
 
 
 def fail(message: str) -> NoReturn:
@@ -191,15 +201,61 @@ def normalize(lines: list[str], url: str) -> list[str]:
             output.append(f"Response {tab.group(1).strip()}:")
             continue
 
-        line = MARK_TAG.sub("", line).replace("&#x20;", " ").rstrip()
+        line = MARK_TAG.sub("", line).replace("&#x20;", " ").replace("​", "").rstrip()
         line = RELATIVE_LINK.sub(lambda match: f"]({urljoin(url, match.group(1))})", line)
         line = RELATIVE_HREF.sub(lambda match: f'href="{urljoin(url, match.group(1))}"', line)
+        if line.startswith("|"):
+            line = compact_table_row(line)
         parsed = heading(line)
         if parsed is not None:
             # Demote so each source page nests under the reference title.
             line = f"{'#' * min(parsed[0] + 1, 6)} {parsed[1]}"
         output.append(f"> {line}".rstrip() if hint else line)
-    return remove_empty_fences(output)
+    return remove_empty_responses(remove_empty_fences(output))
+
+
+def compact_table_row(line: str) -> str:
+    # The docs pad cells to align columns, which costs tokens without adding
+    # content, and write cell formatting as HTML.
+    cells = [cell.strip() for cell in CELL_SEPARATOR.split(line.strip().strip("|"))]
+    delimiters = [DELIMITER_CELL.fullmatch(cell) for cell in cells]
+    if all(delimiters):
+        cells = [f"{match.group(1)}---{match.group(2)}" for match in delimiters]
+    else:
+        cells = [cell_markdown(cell) for cell in cells]
+    return "| " + " | ".join(cells) + " |"
+
+
+def cell_markdown(cell: str) -> str:
+    cell = HTML_LINK.sub(lambda match: f"[{match.group(2)}]({match.group(1)})", cell)
+    cell = HTML_CODE.sub(lambda match: f"`{match.group(1)}`", cell)
+    cell = HTML_STRONG.sub(lambda match: f"**{match.group(1)}**", cell)
+    cell = HTML_LIST.sub(list_markdown, cell)
+    # Table cells cannot hold newlines, so paragraphs and list items stay
+    # separated by <br>.
+    cell = HTML_PARAGRAPH.sub("<br>", cell)
+    return LINE_BREAKS.sub("<br>", cell).removeprefix("<br>").removesuffix("<br>").strip()
+
+
+def list_markdown(match: re.Match[str]) -> str:
+    items = HTML_LIST_ITEM.findall(match.group(2))
+    if match.group(1) == "ol":
+        items = [f"{number}. {item}" for number, item in enumerate(items, 1)]
+    else:
+        items = [f"- {item}" for item in items]
+    return "<br>" + "<br>".join(items) + "<br>"
+
+
+def remove_empty_responses(lines: list[str]) -> list[str]:
+    # A response label is left without a body when its example block was empty.
+    output = []
+    for index, (line, prose) in enumerate(zip(lines, outside_fences(lines))):
+        if prose and RESPONSE_LABEL.match(line):
+            following = next((later for later in lines[index + 1 :] if later.strip()), "")
+            if not FENCE.match(following):
+                continue
+        output.append(line)
+    return output
 
 
 def remove_empty_fences(lines: list[str]) -> list[str]:
@@ -250,22 +306,8 @@ def render_reference(reference: dict[str, Any], api_base: str, problems: list[st
     found: set[str] = set()
     pages = [render_source(source, reference, api_base, found, problems) for source in reference["sources"]]
 
-    header = [
-        f"<!-- {GENERATED_NOTICE} -->",
-        "",
-        f"# {reference['title']}",
-        "",
-        "Sources:",
-        "",
-        *[f"- {source['url']}" for source in reference["sources"]],
-    ]
-    if reference["endpoints"]:
-        header += [
-            "",
-            f"Allowed read-only endpoints, relative to `{api_base}`:",
-            "",
-            *[f"- `GET {endpoint['path']}`" for endpoint in reference["endpoints"]],
-        ]
+    # Each page already carries its source link and full endpoint URLs.
+    header = [f"<!-- {GENERATED_NOTICE} -->", "", f"# {reference['title']}"]
     for note in reference.get("notes", []):
         header += ["", f"> **Note:** {note}"]
 

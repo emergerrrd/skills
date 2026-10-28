@@ -3,35 +3,17 @@
 	"api_base": "https://api.raindrop.io/rest/v1",
 	"references": [
 		{
-			"name": "overview",
-			"title": "Overview",
-			"sources": [
-				{
-					"url": "https://developer.raindrop.io/readme.md",
-					"drop_sections": ["CORS"]
-				},
-				{ "url": "https://developer.raindrop.io/v1/authentication/calls.md" }
-			],
-			"endpoints": []
-		},
-		{
 			"name": "collections",
 			"title": "Collections",
 			"sources": [
 				{ "url": "https://developer.raindrop.io/v1/collections.md" },
-				{ "url": "https://developer.raindrop.io/v1/collections/methods.md" },
-				{ "url": "https://developer.raindrop.io/v1/collections/nested-structure.md" },
-				{ "url": "https://developer.raindrop.io/v1/collections/sharing.md" }
+				{ "url": "https://developer.raindrop.io/v1/collections/methods.md" }
 			],
 			"endpoints": [
 				{ "path": "/collections" },
 				{ "path": "/collections/childrens" },
 				{ "path": "/collection/{id}" },
-				{ "path": "/collection/{id}/sharing" },
 				{ "path": "/user/stats" }
-			],
-			"notes": [
-				"`GET /user`, which returns the sidebar `groups`, is outside this skill's allowlist. Use root and child collections without group ordering."
 			]
 		},
 		{
@@ -87,10 +69,14 @@
 		}
 	],
 	"ignored_pages": [
+		"https://developer.raindrop.io/readme.md",
 		"https://developer.raindrop.io/terms.md",
 		"https://developer.raindrop.io/v1/authentication.md",
+		"https://developer.raindrop.io/v1/authentication/calls.md",
 		"https://developer.raindrop.io/v1/authentication/token.md",
 		"https://developer.raindrop.io/v1/collections/covers-icons.md",
+		"https://developer.raindrop.io/v1/collections/nested-structure.md",
+		"https://developer.raindrop.io/v1/collections/sharing.md",
 		"https://developer.raindrop.io/v1/user.md",
 		"https://developer.raindrop.io/v1/user/authenticated.md",
 		"https://developer.raindrop.io/v1/import.md",

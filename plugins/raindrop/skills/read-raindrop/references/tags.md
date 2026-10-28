@@ -2,14 +2,6 @@
 
 # Tags
 
-Sources:
-
-- https://developer.raindrop.io/v1/tags.md
-
-Allowed read-only endpoints, relative to `https://api.raindrop.io/rest/v1`:
-
-- `GET /tags/{collectionId}`
-
 ## Tags
 
 Source: https://developer.raindrop.io/v1/tags.md
@@ -20,8 +12,8 @@ Source: https://developer.raindrop.io/v1/tags.md
 
 ##### Path Parameters
 
-| Name         | Type   | Description                                                                                |
-| ------------ | ------ | ------------------------------------------------------------------------------------------ |
+| Name | Type | Description |
+| --- | --- | --- |
 | collectionId | number | Optional collection ID, when not specified all tags from all collections will be retrieved |
 
 Response 200:

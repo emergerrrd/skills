@@ -2,10 +2,6 @@
 
 # Search operators
 
-Sources:
-
-- https://help.raindrop.io/filters.md
-
 > **Note:** The `search` query parameter of `GET /raindrops/{collectionId}` and `GET /filters/{collectionId}` accepts these operators.
 
 ## Filters
@@ -17,7 +13,7 @@ Source: https://help.raindrop.io/filters.md
 Every filter is a search operator under the hood — you can type them in the search field directly for extra flexibility, like searching within a specific field, using date ranges, or matching either of two terms.
 
 | Operator | Example | What it does |
-| - | - | - |
+| --- | --- | --- |
 | `word` | `apple iphone` | Match in title, description, URL, or page content |
 | `"phrase"` | `"css grid"` | Exact phrase match |
 | `-word` | `-superman` | Exclude results containing this word |
@@ -31,8 +27,8 @@ Every filter is a search operator under the hood — you can type them in the se
 | `note:word` | `note:css` | Search only in notes |
 | `link:word` | `link:github` | Search only in URL |
 | `type:X` | `type:article` | By content type (article, image, video, audio, document) |
-| `❤️` | | Favorites |
-| `file:true` | | Uploaded files |
-| `notag:true` | | Bookmarks without tags |
-| `reminder:true` | | Bookmarks with a reminder |
-| `cache.status:ready` | | Bookmarks with a [web archive](https://help.raindrop.io/web-archive.md) |
+| `❤️` |  | Favorites |
+| `file:true` |  | Uploaded files |
+| `notag:true` |  | Bookmarks without tags |
+| `reminder:true` |  | Bookmarks with a reminder |
+| `cache.status:ready` |  | Bookmarks with a [web archive](https://help.raindrop.io/web-archive.md) |
