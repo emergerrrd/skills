@@ -65,4 +65,4 @@ ChatGPT
 
 ## License
 
-[MPL-2.0](LICENSE), except the generated Raindrop API references, which remain Raindrop.io's content. See [NOTICE](NOTICE).
+[MPL-2.0](LICENSE), except the generated Raindrop API references, which remain Raindrop.io's content. Each generated reference says so at the top.
