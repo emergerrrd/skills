@@ -1,6 +1,6 @@
 {
 	"name": "raindrop",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "Skills for reading saved Raindrop.io bookmarks, collections, and highlights.",
 	"author": {
 		"name": "Emerson Chua",
@@ -8,7 +8,7 @@
 	},
 	"repository": "https://github.com/emergerrrd/skills",
 	"license": "MIT",
-	"skills": ["./skills/read-raindrop"],
+	"skills": ["./skills/search-raindrop"],
 	"interface": {
 		"displayName": "Raindrop",
 		"shortDescription": "Read saved Raindrop bookmarks, collections, and highlights.",

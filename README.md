@@ -36,13 +36,13 @@ They're an alternative to the [Raindrop MCP server](https://help.raindrop.io/int
 
 | Skill | Description |
 | --- | --- |
-| [read-raindrop](plugins/raindrop/skills/read-raindrop/SKILL.md) | Read saved Raindrop bookmarks, collections, highlights, tags, and filters through a read-only Python helper. |
+| [search-raindrop](plugins/raindrop/skills/search-raindrop/SKILL.md) | Search saved Raindrop bookmarks and highlights, and read collections, tags, and filters, through a read-only Python helper. |
 
 ## Maintenance
 
 Maintainer tooling lives in [scripts/](scripts/), outside the plugins, so it isn't shipped to skill users.
 
-See the [raindrop scripts README](scripts/raindrop/README.md) for how to update the `read-raindrop` API references.
+See the [raindrop scripts README](scripts/raindrop/README.md) for how to update the `search-raindrop` API references.
 
 ## References
 

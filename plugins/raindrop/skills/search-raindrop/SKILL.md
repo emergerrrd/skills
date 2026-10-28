@@ -1,9 +1,9 @@
 ---
-name: read-raindrop
-description: Read the user's Raindrop.io bookmarks (raindrops), collections, highlights, tags, and filters through the read-only REST API. Use when searching, listing, inspecting, summarizing, or reusing saved Raindrop content and the Raindrop MCP server is unavailable.
+name: search-raindrop
+description: Search and read the user's Raindrop.io bookmarks (raindrops), highlights, collections, tags, and filters through the read-only REST API. Use when finding, listing, inspecting, summarizing, or reusing saved Raindrop content and the Raindrop MCP server is unavailable.
 ---
 
-# Read Raindrop
+# Search Raindrop
 
 Resolve [scripts/fetch-raindrop.py](scripts/fetch-raindrop.py) relative to this `SKILL.md` and run it with Python 3. It uses only the Python standard library, sends `GET` requests to an allowlist of read-only paths, and prints the JSON response. Consult `--help` for every option and allowed path.
 

@@ -1,10 +1,10 @@
 # Raindrop maintainer scripts
 
-These scripts maintain the [read-raindrop](../../plugins/raindrop/skills/read-raindrop/SKILL.md) skill and aren't shipped with the plugin.
+These scripts maintain the [search-raindrop](../../plugins/raindrop/skills/search-raindrop/SKILL.md) skill and aren't shipped with the plugin.
 
-## Updating the read-raindrop references
+## Updating the search-raindrop references
 
-[update-references.py](update-references.py) generates the skill's [references/](../../plugins/raindrop/skills/read-raindrop/references/) and its endpoint allowlist, [scripts/endpoints.json](../../plugins/raindrop/skills/read-raindrop/scripts/endpoints.json), from the [official Raindrop docs](https://developer.raindrop.io/llms.txt) using [manifest.json](manifest.json). Don't edit the generated files by hand.
+[update-references.py](update-references.py) generates the skill's [references/](../../plugins/raindrop/skills/search-raindrop/references/) and its endpoint allowlist, [scripts/endpoints.json](../../plugins/raindrop/skills/search-raindrop/scripts/endpoints.json), from the [official Raindrop docs](https://developer.raindrop.io/llms.txt) using [manifest.json](manifest.json). Don't edit the generated files by hand.
 
 1. Check for drift from the repository root:
 

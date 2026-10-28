@@ -13,7 +13,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-# Regenerates the read-raindrop skill's references/ and endpoint allowlist from
+# Regenerates the search-raindrop skill's references/ and endpoint allowlist from
 # the official docs listed in manifest.json, and reports drift between the
 # manifest and those docs. This is maintainer tooling and is not shipped with
 # the plugin.
@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
 MANIFEST_PATH = SCRIPT_DIR / "manifest.json"
-SKILL_DIR = REPO_ROOT / "plugins" / "raindrop" / "skills" / "read-raindrop"
+SKILL_DIR = REPO_ROOT / "plugins" / "raindrop" / "skills" / "search-raindrop"
 REFERENCES_DIR = SKILL_DIR / "references"
 ENDPOINTS_PATH = SKILL_DIR / "scripts" / "endpoints.json"
 GENERATED_NOTICE = (
@@ -73,7 +73,7 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def fetch(url: str) -> str:
-    request = Request(url, headers={"User-Agent": "read-raindrop-skill/1.0"})
+    request = Request(url, headers={"User-Agent": "search-raindrop-skill/1.0"})
     try:
         with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
             return response.read().decode("utf-8")

@@ -2,7 +2,7 @@
 	"$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
 	"name": "raindrop",
 	"displayName": "Raindrop",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "Skills for reading saved Raindrop.io bookmarks, collections, and highlights.",
 	"author": {
 		"name": "Emerson Chua",

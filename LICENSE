@@ -24,7 +24,7 @@ SOFTWARE.
 
 Third-party content
 
-The files in plugins/raindrop/skills/read-raindrop/references/ are generated
+The files in plugins/raindrop/skills/search-raindrop/references/ are generated
 from the Raindrop.io documentation (https://developer.raindrop.io and
 https://help.raindrop.io). That content belongs to Raindrop.io, is not covered
 by the MIT License above, and is subject to the Raindrop.io API terms
