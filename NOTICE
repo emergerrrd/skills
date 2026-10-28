@@ -1,0 +1,12 @@
+Copyright (c) 2026 Emerson Chua
+
+This repository is licensed under the Mozilla Public License 2.0 (see LICENSE),
+except for the third-party content below.
+
+Third-party content
+
+The files in plugins/raindrop/skills/search-raindrop/references/ are generated
+from the Raindrop.io documentation (https://developer.raindrop.io and
+https://help.raindrop.io). That content belongs to Raindrop.io, is not covered
+by the Mozilla Public License 2.0, and is subject to the Raindrop.io API terms
+(https://developer.raindrop.io/terms).
