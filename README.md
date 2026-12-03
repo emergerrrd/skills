@@ -38,6 +38,14 @@ They're an alternative to the [Raindrop MCP server](https://help.raindrop.io/int
 | --- | --- |
 | [search-raindrop](plugins/raindrop/skills/search-raindrop/SKILL.md) | Search saved Raindrop bookmarks and highlights, and read collections, tags, and filters, through a read-only Python helper. |
 
+### [dev](plugins/dev)
+
+Skills for maintaining a developer machine. They run the chores whose commands I'd otherwise look up each time.
+
+| Skill | Description |
+| --- | --- |
+| [dev-cleanup](plugins/dev/skills/dev-cleanup/SKILL.md) | Find disk space held by merged git worktrees and branches, Docker, platform SDKs and emulators, and package caches, and ask only before an irreversible loss. |
+
 ## Maintenance
 
 Maintainer tooling lives in [scripts/](scripts/), outside the plugins, so it isn't shipped to skill users.

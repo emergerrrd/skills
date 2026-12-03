@@ -1,0 +1,21 @@
+{
+	"name": "dev",
+	"version": "0.1.0",
+	"description": "Skills for maintaining a developer machine.",
+	"author": {
+		"name": "Emerson Chua",
+		"email": "emerson.a.chua@gmail.com"
+	},
+	"repository": "https://github.com/emergerrrd/skills",
+	"license": "MPL-2.0",
+	"skills": ["./skills/dev-cleanup"],
+	"interface": {
+		"displayName": "Dev",
+		"shortDescription": "Maintain a developer machine.",
+		"longDescription": "Find and reclaim disk space held by merged git worktrees and branches, Docker, platform SDKs and emulators, and package caches, asking only before an irreversible loss.",
+		"developerName": "Emerson Chua",
+		"category": "Productivity",
+		"capabilities": ["Disk cleanup"],
+		"defaultPrompt": ["Find what I can delete to free up disk space."]
+	}
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dev Cleanup"
+  short_description: "Find and reclaim disk space on a dev machine"

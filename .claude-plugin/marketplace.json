@@ -13,6 +13,11 @@
 			"name": "raindrop",
 			"source": "./plugins/raindrop",
 			"strict": true
+		},
+		{
+			"name": "dev",
+			"source": "./plugins/dev",
+			"strict": true
 		}
 	]
 }
